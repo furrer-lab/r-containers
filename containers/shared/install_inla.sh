@@ -2,10 +2,11 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # SPDX-FileCopyrightText: Copyright 2026 Jonas I. Liechti <j-i-l@t4d.ch>
 
-# Install INLA into .Library, with stable -> testing fallback.
+# Install INLA into .Library using the official INLA repository.
 #
-# The official INLA server (inla.r-inla-download.org) can be intermittently
-# unreachable, so we try the testing repo as a fallback if stable fails.
+# The official installation method is install.packages() with the INLA
+# repository added to the CRAN repositories. Stable is tried first, then
+# testing as a fallback.
 #
 # Requirements (must be set up by the Dockerfile before running this script):
 #   - R is on PATH
@@ -19,131 +20,33 @@ R -e "if (file.access(.Library, 2) != 0) stop('.Library is not writable: ', .Lib
 echo ">>> Verifying CRAN mirror is configured"
 R -e "if (is.null(getOption('repos')['CRAN']) || getOption('repos')['CRAN'] == '@CRAN@') stop('CRAN mirror not configured. Set it up in the Dockerfile before running this script.')"
 
-USER_AGENT="Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+echo ">>> Installing INLA with the official INLA repository"
+Rscript --vanilla - <<'RSCRIPT'
+repos <- c(
+  getOption("repos"),
+  inlabruorg = "https://inlabru-org.r-universe.dev"
+)
 
-install_inla_from_repo() {
-  local repo_tag=$1
-  local inla_repo="https://inla.r-inla-download.org/R/${repo_tag}/src/contrib"
-  local inla_version
-  local packages_file
-
-  echo ">>> Trying INLA from ${repo_tag} ..."
-  packages_file=$(mktemp)
-  local attempt
-  for attempt in 1 2 3; do
-    if curl -fsSL \
-      --compressed \
-      --retry 5 \
-      --retry-delay 2 \
-      --retry-all-errors \
-      --connect-timeout 30 \
-      --max-time 120 \
-      -A "$USER_AGENT" \
-      -o "$packages_file" \
-      "$inla_repo/PACKAGES"; then
-      if grep -q '^Package: INLA' "$packages_file"; then
-        break
-      fi
-      echo "Downloaded INLA index from ${repo_tag} does not contain INLA (attempt ${attempt})."
-      echo "First lines:"
-      sed -n '1,5p' "$packages_file"
-      echo "Size: $(wc -c < "$packages_file") bytes"
-    else
-      echo "Failed to fetch the INLA package index from ${repo_tag} (attempt ${attempt})."
-    fi
-    if [ "$attempt" -lt 3 ]; then
-      sleep 2
-    fi
-  done
-
-  if ! grep -q '^Package: INLA' "$packages_file"; then
-    echo "INLA package index from ${repo_tag} is unavailable or invalid."
-    rm -f "$packages_file"
-    return 1
-  fi
-
-  inla_version=$(awk '
-    /^Package:/ { sub(/\r$/, "", $2); pkg=$2 }
-    pkg=="INLA" && /^Version:/ { sub(/\r$/, "", $2); print $2 }
-  ' "$packages_file" | sort -V | tail -n 1)
-  rm -f "$packages_file"
-
-  if [ -z "$inla_version" ]; then
-    echo "INLA package index from ${repo_tag} did not contain a version."
-    return 1
-  fi
-
-  echo ">>> Found highest INLA version: ${inla_version} in ${repo_tag}. Downloading..."
-  rm -f /tmp/INLA.tar.gz
-  if ! curl -fsSL \
-    --retry 5 \
-    --retry-delay 2 \
-    --retry-all-errors \
-    --connect-timeout 30 \
-    --max-time 300 \
-    -A "$USER_AGENT" \
-    -o /tmp/INLA.tar.gz \
-    "$inla_repo/INLA_${inla_version}.tar.gz"; then
-    echo "Failed to download INLA ${inla_version} from ${repo_tag}."
-    rm -f /tmp/INLA.tar.gz
-    return 1
-  fi
-
-  if [ ! -s /tmp/INLA.tar.gz ]; then
-    echo "Failed to download INLA tarball from ${repo_tag}."
-    return 1
-  fi
-
-  echo ">>> Installing INLA and dependencies from local tarball..."
-  Rscript --vanilla - <<'RSCRIPT'
-if (!requireNamespace("remotes", quietly = TRUE)) {
-  install.packages("remotes", lib = .Library,
-                   repos = "https://cloud.r-project.org/")
+install_inla <- function(inla_repo) {
+  repos[["INLA"]] <- inla_repo
+  tryCatch(
+    install.packages("INLA", lib = .Library, repos = repos, dep = TRUE),
+    error = function(e) message("INLA install error: ", conditionMessage(e))
+  )
+  requireNamespace("INLA", quietly = TRUE)
 }
 
-repos <- c(
-  CRAN = "https://cloud.r-project.org/",
-  INLA = "https://inlabru-org.r-universe.dev/"
-)
-
-inla_dir <- tempfile("INLA-")
-dir.create(inla_dir)
-on.exit(unlink(inla_dir, recursive = TRUE), add = TRUE)
-utils::untar("/tmp/INLA.tar.gz", exdir = inla_dir)
-
-message(">>> Installing INLA dependency chain")
-remotes::install_deps(
-  file.path(inla_dir, "INLA"),
-  dependencies = NA,
-  upgrade = "never",
-  lib = .Library,
-  repos = repos
-)
-
-message(">>> Installing INLA without re-resolving dependencies")
-remotes::install_local(
-  "/tmp/INLA.tar.gz",
-  lib = .Library,
-  dependencies = FALSE,
-  upgrade = "never",
-  build = FALSE,
-  repos = repos
-)
-
-if (!requireNamespace("INLA", quietly = TRUE)) {
-  stop("INLA not loadable after local install")
+if (!install_inla("https://inla.r-inla-download.org/R/stable")) {
+  message(">>> INLA stable install failed; trying testing")
+  unlink(file.path(.Library, "INLA"), recursive = TRUE)
+  if (!install_inla("https://inla.r-inla-download.org/R/testing")) {
+    stop("Failed to install INLA from stable or testing")
+  }
+  message(">>> INLA installed successfully from testing.")
+} else {
+  message(">>> INLA installed successfully from stable.")
 }
 RSCRIPT
-}
-
-if install_inla_from_repo stable; then
-  echo ">>> INLA installed successfully from stable."
-elif install_inla_from_repo testing; then
-  echo ">>> INLA installed successfully from testing."
-else
-  echo "ERROR: Failed to install INLA from any source."
-  exit 1
-fi
 
 echo ">>> Smoke-testing INLA binary (fails build if inla.mkl cannot run)"
 Rscript --vanilla - <<'RSCRIPT'
