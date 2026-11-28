@@ -29,22 +29,43 @@ install_inla_from_repo() {
 
   echo ">>> Trying INLA from ${repo_tag} ..."
   packages_file=$(mktemp)
-  if ! curl -fsSL \
-    --retry 5 \
-    --retry-delay 2 \
-    --retry-all-errors \
-    --connect-timeout 30 \
-    --max-time 120 \
-    -A "$USER_AGENT" \
-    -o "$packages_file" \
-    "$inla_repo/PACKAGES"; then
-    echo "Failed to fetch the INLA package index from ${repo_tag}."
+  local attempt
+  for attempt in 1 2 3; do
+    if curl -fsSL \
+      --compressed \
+      --retry 5 \
+      --retry-delay 2 \
+      --retry-all-errors \
+      --connect-timeout 30 \
+      --max-time 120 \
+      -A "$USER_AGENT" \
+      -o "$packages_file" \
+      "$inla_repo/PACKAGES"; then
+      if grep -q '^Package: INLA' "$packages_file"; then
+        break
+      fi
+      echo "Downloaded INLA index from ${repo_tag} does not contain INLA (attempt ${attempt})."
+      echo "First lines:"
+      sed -n '1,5p' "$packages_file"
+      echo "Size: $(wc -c < "$packages_file") bytes"
+    else
+      echo "Failed to fetch the INLA package index from ${repo_tag} (attempt ${attempt})."
+    fi
+    if [ "$attempt" -lt 3 ]; then
+      sleep 2
+    fi
+  done
+
+  if ! grep -q '^Package: INLA' "$packages_file"; then
+    echo "INLA package index from ${repo_tag} is unavailable or invalid."
     rm -f "$packages_file"
     return 1
   fi
 
-  inla_version=$(awk '/^Package:/ {pkg=$2} pkg=="INLA" && /^Version:/ {print $2}' \
-    "$packages_file" | sort -V | tail -n 1)
+  inla_version=$(awk '
+    /^Package:/ { sub(/\r$/, "", $2); pkg=$2 }
+    pkg=="INLA" && /^Version:/ { sub(/\r$/, "", $2); print $2 }
+  ' "$packages_file" | sort -V | tail -n 1)
   rm -f "$packages_file"
 
   if [ -z "$inla_version" ]; then
