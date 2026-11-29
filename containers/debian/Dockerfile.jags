@@ -50,7 +50,8 @@ RUN CC=gcc CXX="g++ -std=gnu++17" ./configure \
     && make install
 ENV LD_LIBRARY_PATH="/usr/local/lib:${LD_LIBRARY_PATH}"
 ENV PKG_CONFIG_PATH="/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}"
-RUN /usr/local/bin/jags --version
+# JAGS 5 has no --version option; verify the executable and pkgconf metadata.
+RUN test -x /usr/local/bin/jags && pkgconf --modversion jags
 
 # TRANSITIONAL: current CRAN rjags requires JAGS >= 5.0.0; see the
 # JAGS 5 source-build note above. Remove when the distribution provides JAGS 5.
