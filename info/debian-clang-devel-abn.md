@@ -4,7 +4,7 @@
 # Configuration
 
 >
->  R Under development (unstable) (2026-11-23 r90971)
+>  R Under development (unstable) (2026-11-27 r91004)
 >
 >  Platform: x86_64-pc-linux-gnu
 >
@@ -64,7 +64,6 @@
 |base64enc         |0.1-6       |
 |BiocGenerics      |0.60.0      |
 |BiocManager       |1.30.27     |
-|BiocVersion       |3.24.0      |
 |bnlearn           |5.2.1       |
 |bookdown          |0.48        |
 |brew              |1.0-10      |
@@ -108,7 +107,7 @@
 |farver            |2.1.2       |
 |fastmap           |1.2.0       |
 |fields            |18.0        |
-|fmesher           |0.8.0.9005  |
+|fmesher           |0.8.0       |
 |fontawesome       |0.5.3       |
 |fontBitstreamVera |0.1.1       |
 |fontLiberation    |0.1.0       |
@@ -141,7 +140,7 @@
 |httr2             |1.3.0       |
 |igraph            |2.3.4       |
 |ini               |0.3.1       |
-|INLA              |26.08.07    |
+|INLA              |26.11.21    |
 |isoband           |0.3.0       |
 |iterators         |1.0.14      |
 |jquerylib         |0.1.4       |
@@ -233,6 +232,7 @@
 |sp                |2.2-4       |
 |spam              |2.11-4      |
 |splancs           |2.01-45     |
+|sTiles            |2026.10.19  |
 |stringi           |1.8.9       |
 |stringr           |1.6.0       |
 |svglite           |2.2.2       |
@@ -245,7 +245,7 @@
 |tidyr             |1.3.2       |
 |tidyselect        |1.2.1       |
 |timeDate          |4052.112    |
-|tinytex           |0.61        |
+|tinytex           |0.62        |
 |TMB               |1.9.25      |
 |units             |1.0-1       |
 |urca              |1.3-4       |
@@ -264,7 +264,7 @@
 |xopen             |1.0.1       |
 |xtable            |1.8-8       |
 |yaml              |2.3.12      |
-|yulab.utils       |0.2.6       |
+|yulab.utils       |0.2.7       |
 |zip               |3.0.2       |
 |zoo               |1.9-1       |
 

@@ -64,11 +64,10 @@
 |knitr             |1.52        |
 |BiocGenerics      |0.58.1      |
 |BiocManager       |1.30.27     |
-|BiocVersion       |3.23.1      |
 |DBI               |1.3.0       |
 |DT                |0.34.0      |
 |Deriv             |4.3.6       |
-|INLA              |26.08.07    |
+|INLA              |26.11.21    |
 |MatrixModels      |0.5-4       |
 |R.cache           |0.17.0      |
 |R.methodsS3       |1.8.2       |
@@ -130,7 +129,7 @@
 |farver            |2.1.2       |
 |fastmap           |1.2.0       |
 |fields            |18.0        |
-|fmesher           |0.8.0.9005  |
+|fmesher           |0.8.0       |
 |fontBitstreamVera |0.1.1       |
 |fontLiberation    |0.1.0       |
 |fontawesome       |0.5.3       |
@@ -226,6 +225,7 @@
 |rstudioapi        |0.19.0      |
 |rversions         |3.0.0       |
 |s2                |1.1.13      |
+|sTiles            |2026.10.19  |
 |sandwich          |3.1-3       |
 |sass              |0.5.0       |
 |scales            |1.4.0       |
@@ -250,7 +250,7 @@
 |tidyr             |1.3.2       |
 |tidyselect        |1.2.1       |
 |timeDate          |4052.112    |
-|tinytex           |0.61        |
+|tinytex           |0.62        |
 |units             |1.0-1       |
 |urca              |1.3-4       |
 |urlchecker        |2.0.0       |
@@ -268,7 +268,7 @@
 |xopen             |1.0.1       |
 |xtable            |1.8-8       |
 |yaml              |2.3.12      |
-|yulab.utils       |0.2.6       |
+|yulab.utils       |0.2.7       |
 |zip               |3.0.2       |
 |zoo               |1.9-1       |
 
