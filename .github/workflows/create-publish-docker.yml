@@ -18,7 +18,7 @@ env:
   # REPO_PATH: github.com:furrer-lab/abn.git  # for private repo cloned via ssh
   # Set the path to the package where the DESCRIPTION file can be found
   PACKAGE_PATH: ${{ vars.PACKAGE_PATH || './' }}
-  JAGS: ${{ vars.JAGS }}
+  JAGS: ${{ vars.JAGS || 'JAGS-5.0.2' }}
   # this if for the valgrind container only
   DRMEMORY: ${{ vars.DRMEMORY }}
   CHGLOG_RELEASE: ${{ vars.CHGLOG_RELEASE }}
@@ -160,6 +160,7 @@ jobs:
           cache-to: type=inline
           build-args: |
             BASE_IMAGE=${{ env.DOCKER_REGISTRY }}/${{ github.repository }}/${{ matrix.label }}/syslibs:${{ env.CUSTOM_TAG }}
+            JAGS=${{ env.JAGS }}
 
   build-inla:
     runs-on: ubuntu-latest

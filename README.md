@@ -53,10 +53,18 @@ This repository wraps a selected set of [R-hub base images](https://r-hub.github
 
 | Published variant | R-hub base image | OS | Compiler | R version | JAGS | Notes |
 |-----------|------------|----|----------|-----------|------|-------|
-| `debian-clang-devel` | `ghcr.io/r-hub/containers/debian-clang:latest` | Debian trixie | clang | development | system package | matches CRAN's `debian-clang` check flavor |
-| `debian-gcc-release` | `ghcr.io/r-hub/containers/ubuntu-release:latest` | Ubuntu | gcc | release | system package | recommended for general use |
-| `fedora-gcc-devel` | `ghcr.io/r-hub/containers/gcc16:latest` | Fedora | gcc 16 | development | built from source | |
-| `fedora-valgrind-gcc-devel` | `ghcr.io/r-hub/containers/valgrind:latest` | Fedora-based Valgrind environment | gcc | development | built from source | includes Valgrind + DrMemory |
+| `debian-clang-devel` | `ghcr.io/r-hub/containers/debian-clang:latest` | Debian trixie | clang | development | 5.x from source (transitional) | matches CRAN's `debian-clang` check flavor |
+| `debian-gcc-release` | `ghcr.io/r-hub/containers/ubuntu-release:latest` | Ubuntu | gcc | release | 5.x from source (transitional) | recommended for general use |
+| `fedora-gcc-devel` | `ghcr.io/r-hub/containers/gcc16:latest` | Fedora | gcc 16 | development | 5.x from source (transitional) | |
+| `fedora-valgrind-gcc-devel` | `ghcr.io/r-hub/containers/valgrind:latest` | Fedora-based Valgrind environment | gcc | development | 5.x from source (transitional) | includes Valgrind + DrMemory |
+
+JAGS 5 is currently built from source in every variant because the supported
+Debian/Ubuntu/Fedora package libraries still provide JAGS 4.x, while current
+CRAN `rjags` requires JAGS >= 5.0.0. This is a transitional fix; once JAGS
+>= 5.0.0 is packaged for all supported bases, the source build can be removed
+and the distribution JAGS package used again. The repository variable `JAGS`
+must name a JAGS 5.x source tarball (default `JAGS-5.0.2`); the JAGS layer
+rejects 4.x tarballs.
 
 The three variants labelled `-devel` use R-hub development images. The
 `debian-gcc-release` variant intentionally uses the R-hub release image.
@@ -211,7 +219,7 @@ The following GitHub Actions repository variables are used:
 | `DOCKER_REGISTRY` | Container registry URL (e.g., `ghcr.io`) |
 | `REPO_PATH` | GitHub path to the target R package (e.g., `github.com/furrer-lab/abn`) |
 | `PACKAGE_PATH` | Path to the DESCRIPTION file within the repo (default: `./`) |
-| `JAGS` | JAGS source tarball name for fedora/valgrind builds |
+| `JAGS` | JAGS 5.x source tarball name for all source builds (default: `JAGS-5.0.2`) |
 | `DRMEMORY` | DrMemory version for the valgrind container |
 | `CHGLOG_RELEASE` | git-chglog release version |
 | `CHGLOG_PATH` | git-chglog binary path |

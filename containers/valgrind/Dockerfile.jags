@@ -1,8 +1,15 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # SPDX-FileCopyrightText: Copyright 2026 Jonas I. Liechti <j-i-l@t4d.ch>
 
+# Layer 2: JAGS and rjags.
+#
+# JAGS is built from source as a transitional fix: the supported package
+# libraries still provide JAGS 4.x, while current CRAN rjags requires
+# JAGS >= 5.0.0. Remove the source build when JAGS >= 5.0.0 is packaged
+# for every supported base.
+
 ARG BASE_IMAGE
-ARG JAGS
+ARG JAGS=JAGS-5.0.2
 FROM ${BASE_IMAGE}
 
 LABEL org.opencontainers.image.description="R-hub-based image with JAGS and rjags."
@@ -14,16 +21,28 @@ LABEL org.opencontainers.image.vendor="Furrer Lab"
 
 ARG COMPILER
 ARG JAGS
-ADD https://sourceforge.net/projects/mcmc-jags/files/JAGS/4.x/Source/$JAGS.tar.gz/download /tmp/jags.tar.gz
+
+# TRANSITIONAL (JAGS 5 source build):
+# JAGS 5.x is built from source because the supported package libraries
+# still provide JAGS 4.x, while current CRAN rjags requires JAGS >= 5.0.0.
+# Remove this source build and return to the distribution JAGS package once
+# JAGS >= 5.0.0 is available in the package libraries for every supported base.
+RUN case "$JAGS" in JAGS-5.*) ;; *) echo "ERROR: JAGS must be 5.x for current rjags; got '$JAGS'" >&2; exit 1 ;; esac
+
+# Build dependencies for the transitional JAGS 5 source build.
+RUN dnf -y install bison libtool libtool-ltdl-devel && dnf clean all
+
+ADD https://sourceforge.net/projects/mcmc-jags/files/JAGS/5.x/Source/$JAGS.tar.gz/download /tmp/jags.tar.gz
 WORKDIR /tmp/
 RUN tar -xf jags.tar.gz && rm jags.tar.gz
 WORKDIR /tmp/$JAGS
 RUN if [ "$COMPILER" = "clang" ]; then RCC=/usr/bin/clang RCXX="/usr/bin/clang++ -std=gnu++17 -stdlib=libc++"; else RCC=/usr/bin/gcc RCXX=/usr/bin/g++; fi \
   && LD="llvm-ld" CC="${RCC}" CXX="${RCXX}" ./configure --with-blas="-L/opt/R/devel-valgrind/lib/R/lib -lRblas" --with-lapack="-L/opt/R/devel-valgrind/lib/R/lib -lRlapack" --libdir=/usr/local/lib \
   && make && make install
-ENV LD_LIBRARY_PATH="/usr/local/lib:${LD_LIBRARY_PATH}"
-# rjags 5.x requires JAGS >= 5.0.0. JAGS 5 is not packaged by the supported
-# distributions and this image builds JAGS 4.x from source. Pin rjags 4-17,
-# the last release compatible with JAGS 4.x.y.
-RUN R -e "install.packages('coda', lib=.Library); if (!requireNamespace('coda', quietly=TRUE)) stop('Failed to install: coda')"
-RUN R -e "install.packages('https://cran.r-project.org/src/contrib/Archive/rjags/rjags_4-17.tar.gz', repos=NULL, type='source', lib=.Library, configure.args='--enable-rpath'); if (!requireNamespace('rjags', quietly=TRUE)) stop('Failed to install: rjags')"
+ENV LD_LIBRARY_PATH="/usr/local/lib:/opt/R/devel-valgrind/lib/R/lib:${LD_LIBRARY_PATH}"
+ENV PKG_CONFIG_PATH="/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}"
+RUN /usr/local/bin/jags --version
+
+# TRANSITIONAL: current CRAN rjags requires JAGS >= 5.0.0; see the
+# JAGS 5 source-build note above. Remove when the distribution provides JAGS 5.
+RUN R -e "install.packages('rjags', lib=.Library, configure.args='--enable-rpath'); if (!requireNamespace('rjags', quietly=TRUE)) stop('Failed to install: rjags')"

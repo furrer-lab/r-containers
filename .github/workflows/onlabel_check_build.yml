@@ -18,7 +18,7 @@ env:
   # REPO_PATH: github.com:furrer-lab/abn.git  # for private repo cloned via ssh
   # Set the path to the package where the DESCRIPTION file can be found
   PACKAGE_PATH: ${{ vars.PACKAGE_PATH || './' }}
-  JAGS: ${{ vars.JAGS }}
+  JAGS: ${{ vars.JAGS || 'JAGS-5.0.2' }}
   # this if for the valgrind container only
   DRMEMORY: ${{ vars.DRMEMORY }}
   # Namespaces local images within this workflow run.
