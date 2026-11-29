@@ -217,7 +217,7 @@
 |renv              |1.3.1       |
 |reshape2          |1.4.5       |
 |rex               |1.2.2       |
-|rjags             |4-17        |
+|rjags             |5-5         |
 |rlang             |1.3.0       |
 |rmarkdown         |2.32        |
 |roxygen2          |8.1.1       |

@@ -4,7 +4,7 @@
 # Configuration
 
 >
->  R Under development (unstable) (2026-11-27 r91004)
+>  R Under development (unstable) (2026-11-28 r91005)
 >
 >  Platform: x86_64-pc-linux-gnu
 >
@@ -210,7 +210,7 @@
 |rex               |1.2.2       |
 |Rgraphviz         |2.58.0      |
 |RhpcBLASctl       |0.23-42     |
-|rjags             |4-17        |
+|rjags             |5-5         |
 |rlang             |1.3.0       |
 |rmarkdown         |2.32        |
 |roxygen2          |8.1.1       |
