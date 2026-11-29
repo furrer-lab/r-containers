@@ -2,6 +2,22 @@
 <!-- SPDX-FileCopyrightText: Copyright 2026 Jonas I. Liechti <j-i-l@t4d.ch> -->
 
 
+<a name="2026.11.3"></a>
+## [2026.11.3](https://github.com/furrer-lab/r-containers/compare/2026.11.2...2026.11.3) (2026-11-29)
+
+### Build
+
+* **jags:** ship JAGS 5.0.2 in all JAGS containers
+
+### BREAKING CHANGE
+
+
+all Debian, Fedora, and Valgrind containers that include
+JAGS now ship JAGS 5.0.2 instead of JAGS 4.x. Setups that rely on JAGS 4
+(including binaries linked against the JAGS 4 library or workflows using
+JAGS 4 CLI behavior) must be updated or rebuilt.
+
+
 <a name="2026.11.2"></a>
 ## [2026.11.2](https://github.com/furrer-lab/r-containers/compare/2026.11.1...2026.11.2) (2026-11-29)
 
