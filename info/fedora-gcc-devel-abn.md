@@ -4,7 +4,7 @@
 # Configuration
 
 >
->  R Under development (unstable) (2026-11-28 r91005)
+>  R Under development (unstable) (2026-12-01 r91013)
 >
 >  Platform: x86_64-pc-linux-gnu
 >
@@ -50,7 +50,7 @@
 >
 >  [1] compiler_4.7.0 cli_3.6.6      tools_4.7.0    otel_0.3.0     knitr_1.52    
 >
->  [6] xfun_0.62      rlang_1.3.0    evaluate_1.0.5
+>  [6] xfun_0.63      rlang_1.3.0    evaluate_1.0.5
 
 
 # Installed packages
@@ -81,7 +81,7 @@
 |coda              |0.19-4.1    |
 |colorspace        |2.1-4       |
 |commonmark        |2.0.0       |
-|covr              |4.0.0       |
+|covr              |4.1.0       |
 |cowplot           |1.2.0       |
 |cpp11             |0.5.5       |
 |crayon            |1.5.3       |
@@ -89,7 +89,7 @@
 |crosstalk         |1.2.2       |
 |curl              |8.2.0       |
 |data.table        |1.18.6.1    |
-|DBI               |1.3.0       |
+|DBI               |1.4.0       |
 |Deriv             |4.3.6       |
 |desc              |1.4.3       |
 |devtools          |2.5.2       |
@@ -123,7 +123,7 @@
 |gert              |2.5.0       |
 |ggfun             |0.2.2       |
 |ggimage           |0.3.8       |
-|ggiraph           |0.9.7       |
+|ggiraph           |0.9.8       |
 |ggplot2           |4.0.4       |
 |ggplotify         |0.1.4       |
 |gh                |1.6.1       |
@@ -215,7 +215,7 @@
 |rjags             |5-5         |
 |rlang             |1.3.0       |
 |rmarkdown         |2.32        |
-|roxygen2          |8.1.1       |
+|roxygen2          |8.1.2       |
 |rprojroot         |2.1.1       |
 |rstudioapi        |0.19.0      |
 |RTMB              |2.0         |
@@ -261,7 +261,7 @@
 |whisker           |0.4.1       |
 |withr             |3.0.3       |
 |wk                |0.9.5       |
-|xfun              |0.62        |
+|xfun              |0.63        |
 |xml2              |1.6.0       |
 |xopen             |1.0.1       |
 |xtable            |1.8-8       |

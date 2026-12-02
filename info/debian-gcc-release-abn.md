@@ -52,7 +52,7 @@
 >
 >  [1] compiler_4.6.2 cli_3.6.6      tools_4.6.2    otel_0.3.0     knitr_1.52    
 >
->  [6] xfun_0.62      rlang_1.3.0    evaluate_1.0.5
+>  [6] xfun_0.63      rlang_1.3.0    evaluate_1.0.5
 
 
 # Installed packages
@@ -64,7 +64,7 @@
 |knitr             |1.52        |
 |BiocGenerics      |0.58.1      |
 |BiocManager       |1.30.27     |
-|DBI               |1.3.0       |
+|DBI               |1.4.0       |
 |DT                |0.34.0      |
 |Deriv             |4.3.6       |
 |INLA              |26.11.21    |
@@ -104,7 +104,7 @@
 |coda              |0.19-4.1    |
 |colorspace        |2.1-4       |
 |commonmark        |2.0.0       |
-|covr              |4.0.0       |
+|covr              |4.1.0       |
 |cowplot           |1.2.0       |
 |cpp11             |0.5.5       |
 |crayon            |1.5.3       |
@@ -143,7 +143,7 @@
 |gert              |2.5.0       |
 |ggfun             |0.2.2       |
 |ggimage           |0.3.8       |
-|ggiraph           |0.9.7       |
+|ggiraph           |0.9.8       |
 |ggplot2           |4.0.4       |
 |ggplotify         |0.1.4       |
 |gh                |1.6.1       |
@@ -220,7 +220,7 @@
 |rjags             |5-5         |
 |rlang             |1.3.0       |
 |rmarkdown         |2.32        |
-|roxygen2          |8.1.1       |
+|roxygen2          |8.1.2       |
 |rprojroot         |2.1.1       |
 |rstudioapi        |0.19.0      |
 |rversions         |3.0.0       |
@@ -263,7 +263,7 @@
 |whisker           |0.4.1       |
 |withr             |3.0.3       |
 |wk                |0.9.5       |
-|xfun              |0.62        |
+|xfun              |0.63        |
 |xml2              |1.6.0       |
 |xopen             |1.0.1       |
 |xtable            |1.8-8       |
