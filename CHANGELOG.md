@@ -2,6 +2,10 @@
 <!-- SPDX-FileCopyrightText: Copyright 2026 Jonas I. Liechti <j-i-l@t4d.ch> -->
 
 
+<a name="2026.12.1"></a>
+## [2026.12.1](https://github.com/furrer-lab/r-containers/compare/2026.11.3...2026.12.1) (2026-12-02)
+
+
 <a name="2026.11.3"></a>
 ## [2026.11.3](https://github.com/furrer-lab/r-containers/compare/2026.11.2...2026.11.3) (2026-11-29)
 
